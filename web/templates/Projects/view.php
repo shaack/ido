@@ -45,8 +45,8 @@ $this->assign('title', h($project->name));
                                 <tr class="<?= $trClass ?>">
                                     <td><?= $this->Html->link($service->name, ['controller' => 'Services', 'action' => 'view', $service->id]) ?></td>
                                     <td><?= $tasksDoneCount ?> / <?= $tasksCount["count"] ?></td>
-                                    <td class="text-end"><?= $this->Effort->effort($service->effort_est) ?></td>
-                                    <td class="text-end"><?= $this->Effort->effort($service->effort()) ?></td>
+                                    <td class="text-end"><?= $this->Effort->hours($service->effort_est) ?></td>
+                                    <td class="text-end"><?= $this->Effort->hours($service->effort()) ?></td>
                                     <td class="text-end"><?php
                                         if ($service->fixed_price) {
                                             echo $this->Number->currency($service->fixed_price);
@@ -65,7 +65,7 @@ $this->assign('title', h($project->name));
                                 <td></td>
                                 <td></td>
                                 <td></td>
-                                <td class="text-end"><b><?= $this->Effort->effort($effortSum) ?></b></td>
+                                <td class="text-end"><b><?= $this->Effort->hours($effortSum) ?></b></td>
                                 <td class="text-end">
                                     <b><?= $this->Number->currency($project->costs()) ?></b></td>
                             </tr>

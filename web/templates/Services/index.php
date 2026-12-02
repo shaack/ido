@@ -28,7 +28,7 @@
                     <?php $customer = $service->project->customer ?>
                     <td><?= $this->element('customer_tag', ['customer' => $customer]) ?></td>
                     <td><?= $service->hasValue('project') ? $this->Html->link($service->project->name, ['controller' => 'Projects', 'action' => 'view', $service->project->id]) : '' ?></td>
-                    <td class="text-end"><?= $this->Effort->effort($service->effort()) ?></td>
+                    <td class="text-end"><?= $this->Effort->hours($service->effort()) ?></td>
                     <td class="text-end"><?= $costs ? $this->Number->currency($costs) : "" ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $service->id]) ?>

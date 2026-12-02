@@ -23,7 +23,7 @@ ido is the personal project management, todo, time tracking and billing tool of 
 
 Model: Customer (shortcut like "ASO") -> Project (has a status and an hourly rate) -> Service (a billable position) -> Task -> TimeTracking (hours). Tasks and time always hang off a service, so to log work find the project with list_projects or get_project and pick the service.
 
-Billing rules: the billed effort of a service is its tracked hours rounded to quarter hours, times the hourly rate of the project. A service with fixed_price set is billed with that amount, tracked hours do not change it (negative amounts are deductions for installments already paid). effort_est is the estimate for the offer only.
+Billing rules: the billed effort of a service is its tracked hours, not rounded, times the hourly rate of the project. A service with fixed_price set is billed with that amount, tracked hours do not change it (negative amounts are deductions for installments already paid). effort_est is the estimate for the offer only.
 
 Project statuses: 5 Requested, 10 Offer sent, 15 Runs, 20 Finished/send invoice, 25 Invoice sent, 30 Invoice dunned, 35 Deferred, 40 and above ended (paid, canceled, free of charge).
 

@@ -50,7 +50,7 @@ $this->assign('title', h($customer->shortcut));
                                     <td class="project-status-<?= $projects->project_status->id ?>">
                                         <?= $this->Html->link($projects->project_status->name, ['controller' => 'ProjectStatuses', 'action' => 'view', $projects->project_status->id]) ?>
                                     </td>
-                                    <td class="text-end"><?= $this->Effort->effort($effort) ?></td>
+                                    <td class="text-end"><?= $this->Effort->hours($effort) ?></td>
                                     <td class="actions">
                                         <?= $this->Html->link(__('View'), ['controller' => 'Projects', 'action' => 'view', $projects->id]) ?>
                                         <?= $this->Html->link(__('Edit'), ['controller' => 'Projects', 'action' => 'edit', $projects->id]) ?>
@@ -60,7 +60,7 @@ $this->assign('title', h($customer->shortcut));
                             <?php endforeach; ?>
                             <tr>
                                 <td colspan="4"></td>
-                                <td class="text-end border-top border-2"><b><?= $this->Effort->effort($effortSum) ?></b></td>
+                                <td class="text-end border-top border-2"><b><?= $this->Effort->hours($effortSum) ?></b></td>
                                 <td></td>
                             </tr>
                         </table>

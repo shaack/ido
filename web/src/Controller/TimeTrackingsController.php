@@ -266,10 +266,8 @@ class TimeTrackingsController extends AppController
             throw new NotFoundException(__('Project not found.'));
         }
 
-        // Services samt Tasks und Trackings, damit der Nachweis je Leistung die
-        // erfasste und die abgerechnete Zeit gegenüberstellen kann.
         $project = $this->TimeTrackings->Tasks->Services->Projects->get($projectId, [
-            'contain' => ['Customers', 'Services.Tasks.TimeTrackings']
+            'contain' => ['Customers']
         ]);
 
         $timeTrackings = $this->TimeTrackings->find()

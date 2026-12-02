@@ -67,26 +67,27 @@ Routing is default `DashedRoute` fallbacks, no custom routes.
 
 ### Billing rules — read before touching any of this
 
-- **`Service::effortTracked()`** is the raw sum of tracked time. **`Service::effort()`** is that value
-  rounded to quarter hours, and it is what gets billed. `Service::costs()` multiplies it by the hourly
-  rate, so the rounding lands directly in the invoice amount.
+- **`Service::effort()`** is what gets billed and equals **`Service::effortTracked()`**, the raw sum
+  of tracked time. Nothing is rounded on the invoice (since 2026-12-02; before, it was rounded to
+  quarter hours per service). `Service::costs()` multiplies it by the hourly rate. The only quarter-hour
+  rounding left is in the stopwatch: "Add stopwatch time and save" rounds the entry **up** to the next
+  quarter hour before saving (`templates/TimeTrackings/track.php`).
 - **`Service::fixed_price`** (a euro amount, nullable) overrides the time calculation. If it is set,
   `costs()` returns it and ignores the tracked time entirely. Tasks and time tracking on such a
   service therefore do **not** raise the invoice, they only make the real effort and the margin
   visible. Negative amounts are used as deduction lines for installments already paid.
 - The **Stundennachweis** (`TimeTrackingsController::export($projectId)`) is the document that backs
-  the invoice, so the two must agree. It lists the individual trackings and then reconciles per
-  service: tracked hours next to billed hours. The sum of the billed column times the hourly rate is
-  exactly the invoice net. Fixed-price services are labelled as such instead of showing hours.
+  the invoice. It lists the individual trackings and their sum. Since nothing is rounded, that sum
+  times the hourly rate matches the time-based part of the invoice, so there is no separate
+  reconciliation table any more.
 - **`Service::effort_est`** is the estimate in hours and feeds the **offer** only
   (`Project::effortPlanned()` / `costsPlanned()`). It never touches the invoice.
 
 ### Project-specific pieces to know
 
-- **`EffortHelper`** (`src/View/Helper/EffortHelper.php`) — renders hours with two decimals in the
-  current locale. Two methods on purpose: `effort()` rounds to quarter hours (for the billed values,
-  mirroring the entities), `hours()` does not round (for tracked time). Rounding tracked time would
-  misstate the billing basis.
+- **`EffortHelper`** (`src/View/Helper/EffortHelper.php`) — `hours()` renders hours with two
+  decimals in the current locale, unrounded. There used to be an `effort()` that rounded to quarter
+  hours for display; it is gone, because displayed hours must equal the billed ones.
 - **`MarkdownHelper`** (`src/View/Helper/MarkdownHelper.php`) — the only place Markdown gets
   rendered. Loaded in `AppView`, runs Parsedown in **safe mode**, so raw HTML in notes is escaped.
   Never instantiate `Parsedown` in a template. `toHtmlWithHashtags()` escapes the `#` *before*

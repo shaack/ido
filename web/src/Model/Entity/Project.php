@@ -70,9 +70,7 @@ class Project extends Entity
     }
 
     /**
-     * Die abgerechnete Zeit des Projekts, also die Summe der je Leistung auf
-     * Viertelstunden gerundeten Werte. Das entspricht dem Rechnungsbetrag
-     * geteilt durch den Stundensatz.
+     * Die abgerechnete Zeit des Projekts, die Summe der Leistungen, ungerundet.
      */
     function effort()
     {
@@ -81,7 +79,7 @@ class Project extends Entity
         foreach ($services as $service) {
             $sum += $service->effort();
         }
-        return round($sum * 4) / 4;
+        return $sum;
     }
 
     function effortPlanned()

@@ -194,14 +194,14 @@ $toInvoiceCount = count($toInvoice->toList());
                             <?php if ($share !== null) : ?>
                                 <div class="project-progress<?= $share > 1 ? ' is-over' : '' ?>"
                                      role="meter" aria-valuemin="0" aria-valuemax="<?= $planned ?>" aria-valuenow="<?= $billed ?>"
-                                     aria-label="<?= __('{0} of {1} planned hours', $this->Effort->effort($billed), $this->Effort->effort($planned)) ?>">
+                                     aria-label="<?= __('{0} of {1} planned hours', $this->Effort->hours($billed), $this->Effort->hours($planned)) ?>">
                                     <span style="width: <?= round(min($share, 1) * 100, 1) ?>%"></span>
                                 </div>
                             <?php endif; ?>
                             <div class="project-row-figures">
                                 <span>
-                                    <?= $this->Effort->effort($billed) ?>
-                                    <?= $planned > 0 ? __('of {0} h', $this->Effort->effort($planned)) : 'h' ?>
+                                    <?= $this->Effort->hours($billed) ?>
+                                    <?= $planned > 0 ? __('of {0} h', $this->Effort->hours($planned)) : 'h' ?>
                                 </span>
                                 <span><?= $this->Number->currency($project->costs()) ?></span>
                             </div>

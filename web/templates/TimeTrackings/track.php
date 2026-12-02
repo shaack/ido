@@ -224,9 +224,11 @@ $project = $timeTracking->task->service->project;
         if (!stopwatchOutput.value) {
             stopwatchOutput.value = 0
         }
-        const duration = (parseFloat(durationInput.value.replace(",", ".")) + parseFloat(stopwatchOutput.value) / 60).toFixed(2)
+        const hours = parseFloat(durationInput.value.replace(",", ".")) + parseFloat(stopwatchOutput.value) / 60
+        // Auf die nächste volle Viertelstunde aufrunden. Das Epsilon fängt
+        // Gleitkommareste ab, damit 0.25 nicht zu 0.5 wird.
+        const duration = (Math.ceil(hours * 4 - 1e-9) / 4).toFixed(2)
         durationInput.value = "" + duration
-        console.log(durationInput.value)
         stopwatchOutput.value = 0
         form.submit()
     }

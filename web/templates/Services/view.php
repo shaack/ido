@@ -35,7 +35,7 @@ $this->assign('title', h($service->name));
                 </tr>
                 <tr>
                     <th><?= __('Effort Est') ?></th>
-                    <td><?= $this->Effort->effort($service->effort_est) ?></td>
+                    <td><?= $this->Effort->hours($service->effort_est) ?></td>
                 </tr>
 
                 <tr>
@@ -44,7 +44,7 @@ $this->assign('title', h($service->name));
                 </tr>
                 <tr>
                     <th><?= __('Effort') ?></th>
-                    <td><?= $this->Effort->effort($service->effort()) ?></td>
+                    <td><?= $this->Effort->hours($service->effort()) ?></td>
                 </tr>
                 <tr>
                     <th><?= __('Costs') ?></th>

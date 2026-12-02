@@ -58,16 +58,12 @@ class Service extends Entity
     }
 
     /**
-     * Die abgerechnete Zeit: erfasste Zeit, auf Viertelstunden gerundet.
-     *
-     * costs() multipliziert diesen Wert mit dem Stundensatz, die Rundung geht
-     * also direkt in die Rechnung ein. Damit der Stundennachweis nicht eine
-     * andere Zahl ausweist als die Rechnung, stellt er beide Werte
-     * nebeneinander, erfasst und abgerechnet.
+     * Die abgerechnete Zeit. Sie entspricht der erfassten Zeit, gerundet wird
+     * nicht. Auf Viertelstunden rundet nur die Stoppuhr beim Speichern.
      */
     function effort()
     {
-        return round($this->effortTracked() * 4) / 4;
+        return $this->effortTracked();
     }
 
     function effortPlanned() {
