@@ -81,7 +81,7 @@ $project = $timeTracking->task->service->project;
     const storageKey = "ido.stopwatch.<?= (int)$timeTracking->id ?>"
     // Für die Anzeige laufender Uhren in Taskliste und Dashboard
     // (assets/scripts/running-timers.js).
-    const taskId = <?= (int)$timeTracking->task_id ?>
+    const taskId = <?= (int)$timeTracking->task_id ?>;
     const storagePrefix = "ido.stopwatch."
     const storageMaxAgeDays = 30
 

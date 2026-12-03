@@ -1,0 +1,12 @@
+{
+    "name": "ido-e2e",
+    "private": true,
+    "type": "module",
+    "description": "End-to-end-Tests für Ido gegen die laufende lokale Instanz",
+    "scripts": {
+        "test": "node --test --test-concurrency=1 \"tests/*.test.js\""
+    },
+    "devDependencies": {
+        "puppeteer": "^24.0.0"
+    }
+}

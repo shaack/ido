@@ -52,6 +52,23 @@ via `(new Migrator())->run()` from `config/Migrations/`, which is empty.
 **Verify changes against the running app, not against the test suite.** Drive the actual route with
 curl, compare numbers against the database, and check `web/logs/error.log`.
 
+### E2E tests (Puppeteer)
+
+`e2e/` holds real browser tests against the running local stack (`./run.sh` first), not deployed.
+They cover the stopwatch (`/time-trackings/track/<id>`, its localStorage persistence, the save with
+quarter-hour rounding) and the running-timer markers in task list and dashboard. Every test fails
+on any JavaScript error on the page.
+
+```bash
+cd e2e && npm install && npm test          # IDO_URL=… to target another host, HEADLESS=false to watch
+```
+
+They create one empty time tracking per suite via `/timeTrackings/add` (the app deletes empty ones
+after three days) and intercept the save POST, so nothing is written to the database. Run them after
+touching `templates/TimeTrackings/track.php` or `webroot/assets/scripts/running-timers.js`. Watch out
+for `?>` at the end of a line inside inline JavaScript: PHP swallows the newline after it, which once
+glued two statements together and killed the stopwatch silently.
+
 ## Domain model & architecture
 
 ```
