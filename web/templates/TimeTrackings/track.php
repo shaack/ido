@@ -79,6 +79,9 @@ $project = $timeTracking->task->service->project;
     // Starts. Die Zeit läuft also auch weiter, während die Seite gar nicht
     // offen ist, genau wie bei einer echten Stoppuhr. Ein Eintrag je Erfassung.
     const storageKey = "ido.stopwatch.<?= (int)$timeTracking->id ?>"
+    // Für die Anzeige laufender Uhren in Taskliste und Dashboard
+    // (assets/scripts/running-timers.js).
+    const taskId = <?= (int)$timeTracking->task_id ?>
     const storagePrefix = "ido.stopwatch."
     const storageMaxAgeDays = 30
 
@@ -91,7 +94,7 @@ $project = $timeTracking->task->service->project;
         }
         try {
             localStorage.setItem(storageKey, JSON.stringify({
-                secondsTillLastPause, runningSince, additionalMinutes, savedAt: Date.now()
+                taskId, secondsTillLastPause, runningSince, additionalMinutes, savedAt: Date.now()
             }))
         } catch (e) {
             console.warn("Stopwatch state not saved", e)
@@ -133,6 +136,8 @@ $project = $timeTracking->task->service->project;
             stopwatch.dateAtLatestStart = new Date(runningSince)
             stopwatch.tick()
         }
+        // Ältere Einträge ohne taskId nachziehen.
+        saveState()
     }
 
     // Einträge zu Erfassungen, die nie gespeichert wurden, nicht ewig liegen
