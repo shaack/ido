@@ -73,6 +73,88 @@ $project = $timeTracking->task->service->project;
     let shownMinutes = null
     let shownWidth = null
 
+    // Der Stand der Stoppuhr liegt im localStorage, damit ein Neuladen, ein
+    // geschlossener Tab oder ein Browser-Absturz die Zeit nicht verliert.
+    // Gespeichert wird kein Zählerstand, sondern der Zeitpunkt des letzten
+    // Starts. Die Zeit läuft also auch weiter, während die Seite gar nicht
+    // offen ist, genau wie bei einer echten Stoppuhr. Ein Eintrag je Erfassung.
+    const storageKey = "ido.stopwatch.<?= (int)$timeTracking->id ?>"
+    const storagePrefix = "ido.stopwatch."
+    const storageMaxAgeDays = 30
+
+    function saveState() {
+        const secondsTillLastPause = stopwatch.secondsExpiredTillLastPause
+        const runningSince = stopwatch.running() ? stopwatch.dateAtLatestStart.getTime() : null
+        if (runningSince === null && secondsTillLastPause === 0 && additionalMinutes === 0) {
+            clearState()
+            return
+        }
+        try {
+            localStorage.setItem(storageKey, JSON.stringify({
+                secondsTillLastPause, runningSince, additionalMinutes, savedAt: Date.now()
+            }))
+        } catch (e) {
+            console.warn("Stopwatch state not saved", e)
+        }
+    }
+
+    function clearState() {
+        try {
+            localStorage.removeItem(storageKey)
+        } catch (e) {
+            console.warn(e)
+        }
+    }
+
+    function restoreState() {
+        let state = null
+        try {
+            state = JSON.parse(localStorage.getItem(storageKey))
+        } catch (e) {
+            console.warn("Stopwatch state unreadable", e)
+        }
+        if (!state) {
+            return
+        }
+        additionalMinutes = Number(state.additionalMinutes) || 0
+        stopwatch.secondsExpiredTillLastPause = Number(state.secondsTillLastPause) || 0
+        const runningSince = Number(state.runningSince) || null
+        // Keine Meldung für Schwellen, die schon vor dem Neuladen erreicht waren.
+        // Vor dem Start rechnen, start() ruft updateTimerOutput schon auf.
+        const runningMinutes = runningSince ? Math.max(0, Date.now() - runningSince) / 60000 : 0
+        const minutes = stopwatch.secondsExpiredTillLastPause / 60 + runningMinutes + additionalMinutes
+        while (minutes >= nextNotificationAt) {
+            nextNotificationAt += notifyEveryMinutes
+        }
+        if (runningSince) {
+            window.clearIdleAlert()
+            stopwatch.start()
+            // start() setzt den Startzeitpunkt auf jetzt, hier gilt der alte.
+            stopwatch.dateAtLatestStart = new Date(runningSince)
+            stopwatch.tick()
+        }
+    }
+
+    // Einträge zu Erfassungen, die nie gespeichert wurden, nicht ewig liegen
+    // lassen. Ein noch laufender Eintrag bleibt, egal wie alt.
+    function pruneStaleStates() {
+        try {
+            const limit = Date.now() - storageMaxAgeDays * 24 * 60 * 60 * 1000
+            for (let i = localStorage.length - 1; i >= 0; i--) {
+                const key = localStorage.key(i)
+                if (!key || !key.startsWith(storagePrefix) || key === storageKey) {
+                    continue
+                }
+                const state = JSON.parse(localStorage.getItem(key))
+                if (!state || (!state.runningSince && state.savedAt < limit)) {
+                    localStorage.removeItem(key)
+                }
+            }
+        } catch (e) {
+            console.warn(e)
+        }
+    }
+
     function updateTimerOutput() {
         const minutesExpired = stopwatch.secondsExpired() / 60 + additionalMinutes
         const minutesText = (Math.round(minutesExpired * 100) / 100).toFixed(2)
@@ -160,6 +242,7 @@ $project = $timeTracking->task->service->project;
     document.getElementById("btn-pause").addEventListener("click", (event) => {
         event.preventDefault()
         window.stopwatch.stop()
+        saveState()
         window.armIdleAlert()
     })
     document.getElementById("btn-reset").addEventListener("click", (event) => {
@@ -168,16 +251,19 @@ $project = $timeTracking->task->service->project;
         // Die Uhr steht wieder auf null, also auch der nächste Meldezeitpunkt.
         nextNotificationAt = notifyEveryMinutes
         window.stopwatch.reset()
+        clearState()
         window.armIdleAlert()
     })
     document.getElementById("btn-minus").addEventListener("click", (event) => {
         event.preventDefault()
         additionalMinutes = additionalMinutes - 5
+        saveState()
         updateTimerOutput()
     })
     document.getElementById("btn-plus").addEventListener("click", (event) => {
         event.preventDefault()
         additionalMinutes = additionalMinutes + 5
+        saveState()
         updateTimerOutput()
     })
 
@@ -197,6 +283,7 @@ $project = $timeTracking->task->service->project;
         // der Prüfung in seinem Rumpf.
         window.clearIdleAlert()
         window.stopwatch.start()
+        saveState()
     }
 
     // Warnung beim Verlassen oder Neuladen der Seite, solange auf der Stoppuhr
@@ -230,10 +317,11 @@ $project = $timeTracking->task->service->project;
         const duration = (Math.ceil(hours * 4 - 1e-9) / 4).toFixed(2)
         durationInput.value = "" + duration
         stopwatchOutput.value = 0
+        // Die Zeit steht jetzt im Formular. Schlägt das Speichern fehl, zeigt
+        // die Seite das Feld Dauer mit diesem Wert wieder an.
+        clearState()
         form.submit()
     }
-    updateTimerOutput()
-
     // Erinnerung alle 15 Minuten, solange die Stoppuhr steht. Vorher war es ein
     // einmaliger setTimeout nach 5 Minuten: Wer die Uhr pausierte und vergaß,
     // bekam genau eine Erinnerung und danach nie wieder eine.
@@ -259,4 +347,7 @@ $project = $timeTracking->task->service->project;
 
     notifications.requestPermission()
     window.armIdleAlert()
+    pruneStaleStates()
+    restoreState()
+    updateTimerOutput()
 </script>
