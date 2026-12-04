@@ -144,12 +144,14 @@ Styles are SCSS on Bootstrap 5.3 in `webroot/assets/styles/`, compiled by hand a
 its mtime as version, so a deploy is never hidden by the cache. Do not recompile `print.css`
 without checking invoices and offers.
 
-- The logo is monochrome in the text colour, its "o" is a stopwatch (`element/logo.php`, also
-  `webroot/favicon.svg`). The palette comes from the former three-colour logo and carries meaning: green for running work and tracked time, amber
+- The logo is the wordmark "I.do" modelled on shaack.com: Inter Bold (only weight 700 is
+  self-hosted), text colour, pure white in dark mode, the dot in shaack.com orange `#d14900`
+  (`element/logo.php`). The orange is brand only, not part of the palette. The favicon
+  (`webroot/favicon.svg`) is still the stopwatch from the former logo. The palette comes from the former three-colour logo and carries meaning: green for running work and tracked time, amber
   for marked or waiting, blue for actions and links. They are CSS variables `--ido-*` in
   `_theme.scss`, defined for light and dark (`data-bs-theme`, set by bootstrap-auto-dark-mode).
   Use the variables in templates, not Bootstrap colour classes.
-- Type: Bricolage Grotesque for logo, titles and large figures, Public Sans with tabular figures
+- Type: Bricolage Grotesque for titles and large figures, Public Sans with tabular figures
   for everything else, self-hosted in `webroot/assets/fonts/`.
 - Most templates are baked CakePHP markup. `_main.scss` styles that markup globally (`h3` as page
   title, `aside.column .actions` as toolbar, bare tables and forms). New or reworked pages use

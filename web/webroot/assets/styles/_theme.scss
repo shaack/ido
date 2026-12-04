@@ -7,13 +7,13 @@
     src: url("../fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
 }
 
-// Nur für die Wortmarke, auf die Buchstaben I und d zugeschnitten
+// Nur für die Wortmarke "I.do", wie die von shaack.com
 @font-face {
-    font-family: "Ido Logo";
+    font-family: "Inter";
     font-style: normal;
-    font-weight: 200 900;
+    font-weight: 700;
     font-display: block;
-    src: url("../fonts/unbounded-logo.woff2") format("woff2");
+    src: url("../fonts/inter-latin-700.woff2") format("woff2");
 }
 
 @font-face {

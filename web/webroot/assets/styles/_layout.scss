@@ -19,15 +19,14 @@ body.app {
     }
 }
 
-// Logo: einfarbig in der Textfarbe, das o ist eine Stoppuhr
+// Logo: "I.do" wie die Wortmarke von shaack.com, Inter Bold in der
+// Textfarbe, der Punkt im Orange von shaack.com. Das Orange ist reine Marke und
+// gehört nicht zur Bedeutungs-Palette der App.
 .app-logo {
-    display: inline-flex;
-    align-items: baseline;
-    // Unbounded Black, zugeschnitten auf "Id", siehe _theme.scss
-    font-family: "Ido Logo", $font-family-display;
+    font-family: "Inter", $font-family-display;
     font-size: 1.625rem;
-    font-weight: 900;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     line-height: 1;
     color: var(--ido-ink);
     text-decoration: none;
@@ -37,14 +36,16 @@ body.app {
         text-decoration: none;
     }
 
-    // Die Stoppuhr sitzt auf der Grundlinie, der Ring hat die Höhe der
-    // Kleinbuchstaben, die Krone ragt darüber hinaus
-    .char-3 {
-        width: 0.62em;
-        height: 0.775em;
-        margin-left: 0.045em;
-        fill: currentColor;
-        transform: translateY(0.035em);
+    .app-logo-dot {
+        color: #d14900;
+    }
+}
+
+// Im dunklen Modus reines Weiß wie bei shaack.com, die Textfarbe ist dort ein
+// leicht getöntes Hellgrau.
+[data-bs-theme="dark"] .app-logo {
+    &, &:hover {
+        color: #fff;
     }
 }
 

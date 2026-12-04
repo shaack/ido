@@ -12060,11 +12060,11 @@ main .btn-group-vertical > .btn-group:not(:first-child) > .button {
   src: url("../fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Ido Logo";
+  font-family: "Inter";
   font-style: normal;
-  font-weight: 200 900;
+  font-weight: 700;
   font-display: block;
-  src: url("../fonts/unbounded-logo.woff2") format("woff2");
+  src: url("../fonts/inter-latin-700.woff2") format("woff2");
 }
 @font-face {
   font-family: "Public Sans";
@@ -12499,12 +12499,10 @@ body.app {
 }
 
 .app-logo {
-  display: inline-flex;
-  align-items: baseline;
-  font-family: "Ido Logo", "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+  font-family: "Inter", "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
   font-size: 1.625rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1;
   color: var(--ido-ink);
   text-decoration: none;
@@ -12513,12 +12511,12 @@ body.app {
   color: var(--ido-ink);
   text-decoration: none;
 }
-.app-logo .char-3 {
-  width: 0.62em;
-  height: 0.775em;
-  margin-left: 0.045em;
-  fill: currentColor;
-  transform: translateY(0.035em);
+.app-logo .app-logo-dot {
+  color: #d14900;
+}
+
+[data-bs-theme=dark] .app-logo, [data-bs-theme=dark] .app-logo:hover {
+  color: #fff;
 }
 
 .app-sidebar {
